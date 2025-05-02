@@ -6,9 +6,12 @@ from app.products.models import Product
 from app.products import routes as product_routes
 from app.core.config import settings
 from app.products import public_routes as public_products
+from app.cart import routes as cart_routes
+from app.cart.models import CartItem
 
 app = FastAPI(title="E-Commerce API", version="1.0.0")
 
 app.include_router(auth_routes.router)
 app.include_router(product_routes.router)
 app.include_router(public_products.router)
+app.include_router(cart_routes.router)
