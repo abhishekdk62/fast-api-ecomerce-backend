@@ -1,4 +1,4 @@
-# Python
+﻿# Python
 __pycache__/
 *.py[cod]
 *.env
@@ -32,8 +32,5 @@ Thumbs.db
 
 # Postman
 postman/fastapi-ecommerce.postman_collection.json
-
-# Migrations 
-alembic.ini
 
 
