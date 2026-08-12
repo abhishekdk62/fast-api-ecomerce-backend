@@ -1,58 +1,55 @@
-# 🏍️ FastAPI E-Commerce Backend
+# FastAPI E-Commerce Backend
 
-A secure and scalable e-commerce backend built with **FastAPI** and **PostgreSQL**, featuring role-based authentication, product management, cart system, orders, and secure password reset.
+A REST API for an e-commerce store built with **FastAPI** and **PostgreSQL**. It includes JWT auth with role-based access, product management, a shopping cart, checkout, and order history.
 
----
-
-## 🚀 Features
-
-### ✅ Authentication
-
-* Signup / Signin (JWT)
-* Role-based access: `admin` and `user`
-* Profile endpoint
-* Password hashing with bcrypt
-* Forgot/Reset Password via email (Gmail SMTP)
-
-### 🏍️ Product Management
-
-* Admin-only CRUD operations
-* Public product listing with pagination, filters, and search
-* Product detail view
-
-### 🛍️ Cart Management (User Only)
-
-* Add/update/remove items from cart
-* View current cart with nested product info
-
-### 💳 Checkout & Orders (User Only)
-
-* Checkout from cart (dummy payment)
-* Create order with total + items
-* View order history & details
-
-### 🔐 Security & Validation
-
-* JWT for protected routes
-* Role-restricted access (user/admin)
-* Strong validators for email, password, product data
-* SQLAlchemy models with Alembic migrations
+**Repo:** [abhishekdk62/fast-api-ecomerce-backend](https://github.com/abhishekdk62/fast-api-ecomerce-backend)
 
 ---
 
-## 🧱 Tech Stack
+## Features
 
-* Python 3.11
-* FastAPI
-* PostgreSQL
-* SQLAlchemy ORM
-* Alembic (migrations)
-* Pydantic (data validation)
-* Gmail SMTP (emailing reset tokens)
+### Authentication
+- Signup and signin with JWT
+- Roles: `admin` and `user`
+- Profile endpoint
+- Password hashing with bcrypt
+- Forgot / reset password via Gmail SMTP
+
+### Products
+- Admin-only create, update, and delete
+- Public listing with pagination, filters, and search
+- Product detail view
+
+### Cart (users)
+- Add, update, and remove cart items
+- View cart with nested product details
+
+### Checkout and orders (users)
+- Checkout from cart (dummy payment)
+- Create an order with totals and line items
+- View order history and order details
+
+### Security
+- JWT-protected routes
+- Role checks for admin vs user
+- Pydantic validators for email, password, and product data
+- SQLAlchemy models with Alembic migrations
 
 ---
 
-## 📁 Project Structure
+## Tech stack
+
+- Python 3.11
+- FastAPI
+- PostgreSQL
+- SQLAlchemy ORM
+- Alembic
+- Pydantic
+- Gmail SMTP (password reset)
+
+---
+
+## Project structure
 
 ```
 app/
@@ -61,52 +58,48 @@ app/
 │   ├── schemas.py
 │   ├── routes.py
 │   └── utils.py
-│
-├── products/           # Product CRUD & listing
+├── products/           # Product CRUD and listing
 │   ├── models.py
 │   ├── schemas.py
 │   ├── routes.py
 │   └── public_routes.py
-│
 ├── cart/               # Cart management
 │   ├── models.py
 │   ├── schemas.py
 │   └── routes.py
-│
-├── orders/             # Checkout & order viewing
+├── orders/             # Checkout and order history
 │   ├── models.py
 │   ├── schemas.py
 │   ├── checkout_routes.py
 │   └── order_routes.py
-│
-├── core/               # DB setup & config
+├── core/               # Config, database, logging
 │   ├── config.py
-│   └── database.py
-│
-├── seed/               # Product seed script (manual)
-│   └── seed_products.py
-│
-├── postman/            # Postman collection
-│   └── fastapi-ecommerce.postman_collection.json
-│
-├── main.py             # App entry point
+│   ├── database.py
+│   └── logger.py
+├── seed/
+│   └── seed_product.py
+├── postman/
+│   └── E_Commerce.postman_collection.json
+└── main.py
 ```
 
 ---
 
-## ⚙️ Setup Instructions
+## Setup
 
-### 1. Clone and Install
+### 1. Clone and install
 
 ```bash
-git clone https://github.com/Akshat3128/fastapi-ecommerce
-cd fastapi-ecommerce
+git clone https://github.com/abhishekdk62/fast-api-ecomerce-backend.git
+cd fast-api-ecomerce-backend
 python -m venv venv
-source venv/bin/activate  # or venv\Scripts\activate on Windows
+source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 2. Setup `.env`
+### 2. Environment variables
+
+Create a `.env` file in the project root:
 
 ```env
 DATABASE_URL=postgresql://postgres:yourpass@localhost:5432/ecommerce_db
@@ -119,104 +112,71 @@ EMAIL_USER=yourgmail@gmail.com
 EMAIL_PASSWORD=your_app_password
 ```
 
-### 3. Run Alembic Migrations
+### 3. Run migrations
 
 ```bash
 alembic upgrade head
 ```
 
-### 4. Run the Server
+### 4. Start the server
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-Visit: [http://localhost:8000/docs](http://localhost:8000/docs) — Swagger UI auto-generates full API documentation (OpenAPI compliant).
+API docs: [http://localhost:8000/docs](http://localhost:8000/docs)
 
 ---
 
-## 📧 Reset Password Flow
+## Password reset
 
-1. `POST /auth/forgot-password` with email → sends reset token
-2. `POST /auth/reset-password` with token + new password
-
----
-
-## 📅 Postman Collection
-
-
-Import this file into Postman to test:
-
-* Signup / Login
-* Cart operations
-* Checkout & Orders
-* Password reset flow
+1. `POST /auth/forgot-password` with email — sends a reset token
+2. `POST /auth/reset-password` with token and new password
 
 ---
 
-## 🔐 Admin vs User Permissions
+## Postman
+
+Import `app/postman/E_Commerce.postman_collection.json` to try:
+
+- Signup / login
+- Cart
+- Checkout and orders
+- Password reset
+
+---
+
+## Permissions
 
 | Action               | User | Admin |
 | -------------------- | ---- | ----- |
-| Sign Up / Login      | ✅    | ✅     |
-| Access JWT Routes    | ✅    | ✅     |
-| View Products        | ✅    | ✅     |
-| Create/Edit Products | ❌    | ✅     |
-| Use Cart             | ✅    | ❌     |
-| Checkout + Orders    | ✅    | ❌     |
+| Sign up / login      | Yes  | Yes   |
+| JWT-protected routes | Yes  | Yes   |
+| View products        | Yes  | Yes   |
+| Create / edit products | No | Yes   |
+| Use cart             | Yes  | No    |
+| Checkout and orders  | Yes  | No    |
 
 ---
 
-## 📍 Seeding Products
-
-Use the manual script:
+## Seed products
 
 ```bash
-python seed/seed_products.py
+python -m app.seed.seed_product
 ```
 
-This script inserts test products into the database for local testing/dev. Modify it to fit your product data.
+This inserts sample products for local testing.
 
 ---
 
-## 📌 Notes
+## Notes
 
-* Uses Gmail App Passwords — safe for dev.
-* Email send uses `smtplib`, can switch to SendGrid/SMTP provider.
-* Swagger/OpenAPI auto-generated at `/docs`
-* Postman collection included
-* Deployment-ready structure
+- Use a Gmail App Password for SMTP in development
+- Email is sent with `smtplib`
+- OpenAPI docs are available at `/docs`
 
 ---
 
-## 💖 Author
+## Author
 
-Built by Akshat Saxena 😘
-
----
-
-## 📜 License
-
-MIT License
-
-```
-Copyright (c) 2025 AKSHAT SAXENA
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+Abhishek — [abhishekdk62](https://github.com/abhishekdk62)
